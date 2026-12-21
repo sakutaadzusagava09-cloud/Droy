@@ -4,14 +4,14 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 final class PetPersona {
-    static final PetPersona DEFAULT = new PetPersona("curious", "机智、机灵、不啰嗦，亲近自然，工作时专注；幽默适量，不夸大进度。", null, null);
+    static final PetPersona DEFAULT = new PetPersona("playful", "机灵、果断、带点俏皮；亲近自然，工作时专注，不夸大进度。", null, null);
     final String temperament, description;
     private String language;
 
     boolean matchesLanguage() { return language != null && language.equals(NativeLocale.active()); }
 
     String description() {
-        return this == DEFAULT ? NativeLocale.text(description, "Witty, curious, concise, approachable and natural; focused at work, with measured humor and honest progress updates.") : description;
+        return this == DEFAULT ? NativeLocale.text(description, "Quick-witted, confident, a little playful and natural; focused at work, with measured humor and honest progress updates.") : description;
     }
     final String[] working, idle;
 
