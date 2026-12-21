@@ -6,11 +6,13 @@ import org.json.JSONObject;
 final class PetPersona {
     static final PetPersona DEFAULT = new PetPersona("playful", "机灵、果断、带点俏皮；亲近自然，工作时专注，不夸大进度。", null, null);
     final String temperament, description;
-    private String language;
+    private String language, descriptionZh, descriptionEn;
 
     boolean matchesLanguage() { return language != null && language.equals(NativeLocale.active()); }
 
     String description() {
+        if (descriptionZh != null && descriptionEn != null)
+            return NativeLocale.text(descriptionZh, descriptionEn);
         return this == DEFAULT ? NativeLocale.text(description, "Quick-witted, confident, a little playful and natural; focused at work, with measured humor and honest progress updates.") : description;
     }
     final String[] working, idle;
@@ -28,6 +30,15 @@ final class PetPersona {
         if (description.codePointCount(0, description.length()) > 1000) throw new IllegalArgumentException(NativeLocale.text("伙伴性格描述过长", "Companion personality description is too long"));
         JSONObject voice = value.optJSONObject("voice");
         PetPersona result = new PetPersona(temperament, description, lines(voice, "working"), lines(voice, "idle"));
+        JSONObject descriptionLocales = value.optJSONObject("descriptionLocales");
+        if (descriptionLocales != null) {
+            String zh = descriptionLocales.optString("zh", "").trim();
+            String en = descriptionLocales.optString("en", "").trim();
+            if (zh.isEmpty() || en.isEmpty() || zh.codePointCount(0, zh.length()) > 1000 || en.codePointCount(0, en.length()) > 1000)
+                throw new IllegalArgumentException(NativeLocale.text("伙伴性格描述语言版本无效", "Invalid companion personality description locales"));
+            result.descriptionZh = zh;
+            result.descriptionEn = en;
+        }
         String language = value.optString("language", "");
         result.language = language.equals("zh") || language.equals("en") ? language : inferredLanguage(result);
         return result;
