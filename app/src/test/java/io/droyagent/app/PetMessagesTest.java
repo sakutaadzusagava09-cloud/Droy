@@ -7,6 +7,12 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class PetMessagesTest {
+    @Test public void defaultCompanionIdentityIsReze() {
+        assertEquals("REZE", PetMessages.identity());
+        assertEquals("playful", PetPersona.DEFAULT.temperament);
+        assertTrue(PetPersona.DEFAULT.description().contains("playful"));
+    }
+
     @Test public void stageCopyVariesWithoutLosingTheRealActivityOrLiteralName() {
         PetMessages messages = new PetMessages(bound -> 0);
         for (String kind : new String[] {"started", "thinking", "observing", "controlling"}) {
