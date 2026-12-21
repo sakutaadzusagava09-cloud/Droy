@@ -35,6 +35,15 @@ final class PetInteractionActions {
         }
     }
 
+    static String longIdleState(int pulse, Predicate<String> exists) {
+        String[] reactions = {"enterPeek", "enterJump", "idleStretch", "sleep"};
+        for (int offset = 0; offset < reactions.length; offset++) {
+            String candidate = reactions[Math.floorMod(pulse + offset, reactions.length)];
+            if (exists.test(candidate)) return candidate;
+        }
+        return null;
+    }
+
     static List<String> available(Predicate<String> exists) {
         List<String> result = new ArrayList<>();
         for (String id : IDS) if (exists.test(id)) result.add(id);
