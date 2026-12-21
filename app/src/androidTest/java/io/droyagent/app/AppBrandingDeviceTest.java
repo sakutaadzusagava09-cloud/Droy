@@ -25,10 +25,10 @@ public final class AppBrandingDeviceTest {
             assertTrue(clear.commit());
             JSONObject defaults = AppBranding.state(context, preferences);
             assertEquals(context.getString(R.string.droy_app_name), defaults.getString("name"));
-            assertEquals("Droy", defaults.getString("sidebarLabel"));
+            assertEquals("REZE", defaults.getString("sidebarLabel"));
             assertEquals("", defaults.getString("heroBadge"));
-            assertEquals("与{name}开始对话", defaults.getString("welcomeTemplate"));
-            assertEquals("请描述你想让{name}执行的任务，或者你的对话", defaults.getString("composerTemplate"));
+            assertEquals("Start a conversation with {name}", defaults.getString("welcomeTemplate"));
+            assertEquals("Ask {name} a question or describe a task", defaults.getString("composerTemplate"));
             assertEquals("default", defaults.getString("logoPetId"));
             assertEquals("/droy/branding/installed-logo", defaults.getString("logoUrl"));
             assertEquals(RuntimeInstaller.release(context).dshVersion, defaults.getString("dshVersion"));
