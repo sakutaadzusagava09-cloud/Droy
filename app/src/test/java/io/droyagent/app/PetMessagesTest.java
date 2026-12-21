@@ -13,6 +13,23 @@ public class PetMessagesTest {
         assertTrue(PetPersona.DEFAULT.description().contains("俏皮") || PetPersona.DEFAULT.description().contains("playful"));
     }
 
+    @Test public void packagedPersonalityDescriptionFollowsTheSelectedLanguage() throws Exception {
+        String previous = NativeLocale.active();
+        try {
+            PetPersona persona = PetPersona.parse(new org.json.JSONObject()
+                .put("description", "机灵、俏皮")
+                .put("descriptionLocales", new org.json.JSONObject()
+                    .put("zh", "机灵、俏皮")
+                    .put("en", "Quick-witted and playful")));
+            NativeLocale.mirrorProcessLanguage("zh");
+            assertEquals("机灵、俏皮", persona.description());
+            NativeLocale.mirrorProcessLanguage("en");
+            assertEquals("Quick-witted and playful", persona.description());
+        } finally {
+            NativeLocale.mirrorProcessLanguage(previous);
+        }
+    }
+
     @Test public void stageCopyVariesWithoutLosingTheRealActivityOrLiteralName() {
         PetMessages messages = new PetMessages(bound -> 0);
         for (String kind : new String[] {"started", "thinking", "observing", "controlling"}) {
