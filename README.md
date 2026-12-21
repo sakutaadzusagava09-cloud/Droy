@@ -1,4 +1,4 @@
-# Droy
+# REZE
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -8,11 +8,11 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-333333?style=flat-square" alt="AGPL-3.0-only license" /></a>
 </p>
 
-Droy is an open-source Android AI assistant for conversation, research and phone tasks.
+REZE is an Android AI companion project based on the open-source Droy codebase. This fork is being rebranded and redesigned while preserving the original agent, voice and Android integration foundations.
 
 [**Download APK**](https://github.com/moonoops/Droy/releases/latest) · [Installation guide](INSTALLATION.md) · [v0.0.3 release notes](https://github.com/moonoops/Droy/releases/tag/v0.0.3) · [Report an issue](https://github.com/moonoops/Droy/issues)
 
-**ARM64** · Chinese / English
+**Project status:** early rebrand · **Base:** Droy · **License:** AGPL-3.0-only
 
 [![Droy Tasks, companion presets and on-screen pets](assets/readme/hero-studio.en.png)](assets/readme/hero-studio.en.png)
 
