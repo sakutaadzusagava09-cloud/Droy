@@ -51,7 +51,7 @@ final class PetPackage {
             byte[] buffer = new byte[4096]; int count;
             while ((count = input.read(buffer)) != -1) { bytes.write(buffer, 0, count); if (bytes.size() > 512 * 1024) throw new IOException(io.droyagent.app.NativeLocale.text("伙伴形象描述文件过大", "Companion artwork description is too large")); }
             JSONObject document = new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
-            name = "default".equals(id) ? "Droy" : document.getString("name").trim();
+            name = "default".equals(id) ? "REZE" : document.getString("name").trim();
             if (name.isEmpty() || name.codePointCount(0, name.length()) > 40) throw new IllegalArgumentException(io.droyagent.app.NativeLocale.text("形象名称无效", "Invalid artwork name"));
             spec = PetSpriteSpec.parse(document);
         }
