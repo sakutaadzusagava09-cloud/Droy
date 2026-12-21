@@ -261,7 +261,11 @@ final class PetOverlay implements OverlayInteraction.Listener {
             if (pet == null) return;
             if (!dragging && !holding && !entering && !exiting && !petHidden && bubble == null && interactionState.isEmpty()) {
                 if (docked && !snapshot.optBoolean("active") && ++idlePulse % 3 == 0) {
-                    setDocked(false); sprite.showState(sprite.variant("idle", "idle"), true,
+                    // REZE's long-idle choreography is optional per sprite pack: play a curious
+                    // glance first, then a small wave on later cycles. Older packs safely fall back.
+                    String idleAction = idlePulse >= 6 && sprite.hasState("wave") ? "wave"
+                        : idlePulse >= 3 && sprite.hasState("curious") ? "curious" : sprite.variant("idle", "idle");
+                    setDocked(false); sprite.showState(idleAction, true,
                         () -> { if (pet != null && !holding && !dragging && bubble == null) MAIN.postDelayed(dock, 1200); });
                 } else if (docked) sprite.showState(onLeft ? "peekLeft" : "peekRight", true);
                 else sprite.showVariant(snapshot.optBoolean("active") ? "working" : "idle", snapshot.optBoolean("active") ? "working" : "idle", true);
@@ -444,6 +448,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
             @Override public boolean onTouch(View view, android.view.MotionEvent event) {
                 switch (event.getActionMasked()) {
                     case android.view.MotionEvent.ACTION_DOWN:
+                        idlePulse = 0; // A fresh touch restarts REZE's idle choreography.
                         cancelInteraction(true);
                         if (settleTap != null) { MAIN.removeCallbacks(settleTap); settleTap = null; }
                         previewUntil = Math.max(previewUntil, SystemClock.elapsedRealtime() + ViewConfiguration.getDoubleTapTimeout() + 1000);
