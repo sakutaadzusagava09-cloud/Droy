@@ -45,7 +45,7 @@
     <string name="native_setup_error_uncertain">结果未确认，请重新检查</string>
     <string name="native_setup_error_generic">此步骤未完成，请重试</string>
     <string name="native_setup_name_long">名称最多80个字</string>
-    <string name="native_setup_brand">Droy</string>
+    <string name="native_setup_brand">REZE</string>
     <string name="native_setup_bio">个人简介（选填）</string>
     <string name="native_setup_ready_next">可以继续设置模型</string>
 </resources>
