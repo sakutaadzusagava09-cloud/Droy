@@ -87,16 +87,16 @@ public class PetInteractionActionsTest {
         assertFalse(PetInteractionActions.interrupted(false, "task", "task", "interrupted", false));
         assertFalse(PetInteractionActions.interrupted(true, "task", "task", "thinking", false));
     }
-    @Test public void fallbackInteractionLabelsArePairedAndStatusIdentityIsDroy() {
-        assertEquals("Droy", PetMessages.identity());
+    @Test public void fallbackInteractionLabelsArePairedAndStatusIdentityIsReze() {
+        assertEquals("REZE", PetMessages.identity());
         String before = NativeLocale.active();
         try {
             NativeLocale.mirrorProcessLanguage("zh");
             assertEquals("朝屏幕吐口水", PetInteractionActions.fallbackLabel("spitScreen"));
-            assertTrue(new PetMessages(bound -> 0).activity("observing", PetMessages.identity()).startsWith("Droy正在"));
+            assertTrue(new PetMessages(bound -> 0).activity("observing", PetMessages.identity()).startsWith("REZE正在"));
             NativeLocale.mirrorProcessLanguage("en");
             assertEquals("Spit toward viewer", PetInteractionActions.fallbackLabel("spitScreen"));
-            assertTrue(new PetMessages(bound -> 0).activity("observing", PetMessages.identity()).startsWith("Droy is"));
+            assertTrue(new PetMessages(bound -> 0).activity("observing", PetMessages.identity()).startsWith("REZE is"));
         } finally { NativeLocale.mirrorProcessLanguage(before); }
     }
 }
