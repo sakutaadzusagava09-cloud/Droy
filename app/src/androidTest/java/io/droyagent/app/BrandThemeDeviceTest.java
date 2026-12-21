@@ -78,7 +78,7 @@ public final class BrandThemeDeviceTest {
         lightFixture = installFixture(Color.rgb(247, 247, 247), "浅色标志夹具");
         SharedPreferences.Editor edit = preferences.edit();
         for (String key : KEYS) edit.remove(key);
-        assertTrue(edit.putString("assistantName", "Droy").putString("petName", "Droy").putString("petId", "default")
+        assertTrue(edit.putString("assistantName", "REZE").putString("petName", "REZE").putString("petId", "default")
             .putBoolean("petEnabled", false).putString("petExternalDisplay", "off").putString("petInternalDisplay", "off")
             .putBoolean("backgroundRuntimeEnabled", false).commit());
         launched = true;
