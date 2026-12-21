@@ -92,8 +92,8 @@ abstract class GenerateDevelopmentResources extends DefaultTask {
         File res = resourcesDirectory.get().asFile
         project.delete(res)
         def names = [
-            'values': [appName.get() + ' Dev', 'Droy Dev phone control', 'Droy Dev notification management'],
-            'values-zh': [appName.get() + ' 开发版', 'Droy 开发版手机操作', 'Droy 开发版通知管理']
+            'values': [appName.get() + ' Dev', 'REZE Dev phone control', 'REZE Dev notification management'],
+            'values-zh': [appName.get() + ' 开发版', 'REZE 开发版手机操作', 'REZE 开发版通知管理']
         ]
         names.each { directory, labels ->
             File values = new File(res, directory)
