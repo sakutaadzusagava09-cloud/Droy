@@ -1928,8 +1928,8 @@
     "style": "pixel"
   },
   "persona": {
-    "temperament": "curious",
-    "description": "机智、机灵、不啰嗦，亲近自然，工作时专注；幽默适量，不夸大进度。",
+    "temperament": "playful",
+    "description": "机灵、果断、带点俏皮；亲近自然，工作时专注，不夸大进度。",
     "traits": {
       "terse": true,
       "tsundere": false,
@@ -1946,11 +1946,11 @@
       ],
       "idle": [
         "{name}在，有事叫我。",
-        "{name}耳朵竖好了。",
+        "{name}刚好也想找点事做。",
         "{name}在，随时开工。",
         "{name}等你安排。",
         "{name}在，今天忙点什么？",
-        "{name}待命，尾巴也就位。"
+        "{name}还在这里，别消失太久。"
       ]
     }
   },
