@@ -136,7 +136,7 @@ fun DroyTheme(window: Window? = null, dark: Boolean? = null, content: @Composabl
     val configuration = LocalConfiguration.current
     val preferences = remember(context.applicationContext) { context.getSharedPreferences("product", Context.MODE_PRIVATE) }
     var mode by remember(preferences) { mutableStateOf(preferences.getString("appearanceMode", "system")) }
-    var palette by remember(preferences) { mutableStateOf(preferences.getString("themePalette", "purple") ?: "purple") }
+    var palette by remember(preferences) { mutableStateOf(preferences.getString("themePalette", "rose") ?: "rose") }
     var colorSource by remember(preferences) { mutableStateOf(preferences.getString("colorSource", "preset")) }
     DisposableEffect(preferences) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
