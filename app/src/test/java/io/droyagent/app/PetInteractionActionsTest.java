@@ -17,6 +17,16 @@ public class PetInteractionActionsTest {
         assertEquals(all.size(), Set.copyOf(all).size());
         assertTrue(PetInteractionActions.available(id -> false).isEmpty());
     }
+    @Test public void longIdleReactionsCycleThroughPeekJumpStretchAndSleepWithoutAssumingEverySpriteHasThem() {
+        Set<String> all = Set.of("enterPeek", "enterJump", "idleStretch", "sleep");
+        assertEquals("enterPeek", PetInteractionActions.longIdleState(0, all::contains));
+        assertEquals("enterJump", PetInteractionActions.longIdleState(1, all::contains));
+        assertEquals("idleStretch", PetInteractionActions.longIdleState(2, all::contains));
+        assertEquals("sleep", PetInteractionActions.longIdleState(3, all::contains));
+        assertEquals("sleep", PetInteractionActions.longIdleState(0, "sleep"::equals));
+        assertNull(PetInteractionActions.longIdleState(0, id -> false));
+    }
+
     @Test public void anAnimationReturnsToTheCurrentTaskStateWithQuestionPriority() {
         assertEquals("working", PetInteractionActions.restingState("executing", false, id -> true));
         assertEquals("working", PetInteractionActions.restingState("thinking", false, id -> true));
