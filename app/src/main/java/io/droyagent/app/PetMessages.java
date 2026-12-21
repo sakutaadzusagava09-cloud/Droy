@@ -16,11 +16,11 @@ final class PetMessages {
     }; }
     private static String[] idleDefaults() { return new String[] {
         NativeLocale.text("%s在，有事叫我。", "%s is here if you need anything."),
-        NativeLocale.text("%s耳朵竖好了。", "%s has ears ready."),
+        NativeLocale.text("%s刚好也想找点事做。", "%s was just looking for something interesting to do."),
         NativeLocale.text("%s在，随时开工。", "%s is here and ready to work."),
         NativeLocale.text("%s等你安排。", "%s is waiting for your next task."),
         NativeLocale.text("%s在，今天忙点什么？", "%s is here. What shall we do today?"),
-        NativeLocale.text("%s待命，尾巴也就位。", "%s is standing by, tail and all.")
+        NativeLocale.text("%s还 здесь. Не пропадай надолго.", "%s is still here. Don’t be a stranger.")
     }; }
     private final IntUnaryOperator random;
     private int lastWorking = -1, lastIdle = -1;
