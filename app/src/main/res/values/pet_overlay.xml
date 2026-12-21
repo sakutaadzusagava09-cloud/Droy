@@ -1,12 +1,12 @@
 <resources>
-    <string name="pet_overlay_idle_description">Droy pet. Tap to play, tap repeatedly to view its status, or drag to move.</string>
-    <string name="pet_overlay_working_description">Droy pet. Tap to view the current task controls, or drag to move.</string>
-    <string name="pet_overlay_question_description">Droy pet. Tap to show or hide the question, or drag to move. Your draft is kept.</string>
-    <string name="pet_overlay_open_panel">Show Droy message</string>
-    <string name="pet_overlay_no_work">Droy has no work right now</string>
-    <string name="pet_overlay_open_app">Open Droy</string>
+    <string name="pet_overlay_idle_description">REZE pet. Tap to play, tap repeatedly to view its status, or drag to move.</string>
+    <string name="pet_overlay_working_description">REZE pet. Tap to view the current task controls, or drag to move.</string>
+    <string name="pet_overlay_question_description">REZE pet. Tap to show or hide the question, or drag to move. Your draft is kept.</string>
+    <string name="pet_overlay_open_panel">Show REZE message</string>
+    <string name="pet_overlay_no_work">REZE has no work right now</string>
+    <string name="pet_overlay_open_app">Open REZE</string>
     <string name="pet_overlay_open_full_task">Open full task</string>
-    <string name="pet_overlay_working">Droy is working on the task</string>
+    <string name="pet_overlay_working">REZE is working on the task</string>
     <string name="pet_overlay_pausing">Pausing the task…</string>
     <string name="pet_overlay_paused">Task paused. Ready when you are.</string>
     <string name="pet_overlay_resuming">Resuming the task…</string>
