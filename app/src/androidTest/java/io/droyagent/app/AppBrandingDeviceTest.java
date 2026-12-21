@@ -26,7 +26,7 @@ public final class AppBrandingDeviceTest {
             JSONObject defaults = AppBranding.state(context, preferences);
             assertEquals(context.getString(R.string.droy_app_name), defaults.getString("name"));
             assertEquals("REZE", defaults.getString("sidebarLabel"));
-            assertEquals("", defaults.getString("heroBadge"));
+            assertEquals("AI COMPANION", defaults.getString("heroBadge"));
             assertEquals("Start a conversation with {name}", defaults.getString("welcomeTemplate"));
             assertEquals("Ask {name} a question or describe a task", defaults.getString("composerTemplate"));
             assertEquals("default", defaults.getString("logoPetId"));
