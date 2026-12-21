@@ -20,7 +20,7 @@ final class PetMessages {
         NativeLocale.text("%s在，随时开工。", "%s is here and ready to work."),
         NativeLocale.text("%s等你安排。", "%s is waiting for your next task."),
         NativeLocale.text("%s在，今天忙点什么？", "%s is here. What shall we do today?"),
-        NativeLocale.text("%s还 здесь. Не пропадай надолго.", "%s is still here. Don’t be a stranger.")
+        NativeLocale.text("%s还在这里，别消失太久。", "%s is still here. Don’t be a stranger.")
     }; }
     private final IntUnaryOperator random;
     private int lastWorking = -1, lastIdle = -1;
