@@ -339,7 +339,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
                     // The quiet service notification remains usable if Android declines this launch.
                     try { MainActivity.revealQuestion(context, task, request); }
                     catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
-                        android.util.Log.w("Droy", "Question navigation unavailable");
+                        android.util.Log.w("REZE", "Question navigation unavailable");
                     }
                 }
             }
@@ -421,7 +421,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
         observedModes = modeKey();
         previewUntil = SystemClock.elapsedRealtime() + 8000;
         refreshNow();
-        if (pet == null) throw new IllegalStateException(NativeLocale.text("请在 Droy 页面中预览，或允许在其他应用上显示", "Preview in Droy, or allow display over other apps"));
+        if (pet == null) throw new IllegalStateException(NativeLocale.text("请在 REZE 页面中预览，或允许在其他应用上显示", "Preview in REZE, or allow display over other apps"));
         displayedMessageKey = "";
         emerge(); bounce(); showBubble(true);
     }
@@ -528,7 +528,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
                 }
             }
         });
-        petLayout = layout(dp(72), dp(72), "Droy pet");
+        petLayout = layout(dp(72), dp(72), "REZE companion");
         // Entry/exit deliberately cross the display edge; ordinary layout clamps them on-screen.
         petLayout.flags |= WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
         temporarilyMoved = false;
@@ -855,7 +855,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
             questionFrame.addView(questionActions, new LinearLayout.LayoutParams(-1, -2));
             surface = questionFrame;
         }
-        bubbleLayout = layout(bubbleMaxWidth, WindowManager.LayoutParams.WRAP_CONTENT, "Droy pet message");
+        bubbleLayout = layout(bubbleMaxWidth, WindowManager.LayoutParams.WRAP_CONTENT, "REZE companion message");
         bubbleWindow.setOnApplyWindowInsetsListener((view, insets) -> {
             updateKeyboardInsets(insets); return insets;
         });
@@ -1229,7 +1229,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
             try { showEffect(state); }
             catch (WindowManager.BadTokenException | SecurityException unavailable) {
                 cancelInteraction(true);
-                Toast.makeText(context, NativeLocale.text("无法显示水滴特效，请重新打开 Droy 后重试", "Unable to show the droplet effect. Reopen Droy and try again"), Toast.LENGTH_LONG).show();
+                Toast.makeText(context, NativeLocale.text("无法显示水滴特效，请重新打开 REZE 后重试", "Unable to show the droplet effect. Reopen REZE and try again"), Toast.LENGTH_LONG).show();
                 refreshNow(); return;
             }
         }
@@ -1249,7 +1249,7 @@ final class PetOverlay implements OverlayInteraction.Listener {
         int size = Math.min(dp(264), Math.min(safe.width(), usableBottom() - safe.top));
         if (size <= 0) return;
         effectWindow = sprite.effectView(state);
-        WindowManager.LayoutParams params = layout(size, size, "Droy droplet effect");
+        WindowManager.LayoutParams params = layout(size, size, "REZE droplet effect");
         params.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
         // Android 12 limits pass-through touch beneath untrusted overlay windows.
         // Stay below the device limit instead of blocking another app's input.
