@@ -45,7 +45,7 @@
     <string name="native_setup_error_uncertain">Result not confirmed. Check again.</string>
     <string name="native_setup_error_generic">Could not complete this step</string>
     <string name="native_setup_name_long">Use up to 80 characters</string>
-    <string name="native_setup_brand">Droy</string>
+    <string name="native_setup_brand">REZE</string>
     <string name="native_setup_bio">About me (optional)</string>
     <string name="native_setup_ready_next">Continue to set up your model</string>
 </resources>
