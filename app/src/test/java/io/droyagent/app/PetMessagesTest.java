@@ -22,11 +22,11 @@ public class PetMessagesTest {
             assertFalse(first.contains("成功") || first.contains("完成啦") || first.contains("报错"));
             assertTrue(messages.activity(kind, "新名字").startsWith("新名字"));
         }
-        assertTrue(messages.activity("started", "Droy").contains("开始"));
-        String thought = messages.activity("thinking", "Droy"), observation = messages.activity("observing", "Droy");
+        assertTrue(messages.activity("started", "REZE").contains("开始"));
+        String thought = messages.activity("thinking", "REZE"), observation = messages.activity("observing", "REZE");
         assertTrue(thought.contains("思考") || thought.contains("琢磨"));
         assertTrue(observation.contains("屏幕") || observation.contains("页面"));
-        assertTrue(messages.activity("controlling", "Droy").contains("手机"));
+        assertTrue(messages.activity("controlling", "REZE").contains("手机"));
     }
 
     @Test public void workingCopyUsesTheCurrentNicknameWithoutInventingAnOutcome() {
@@ -47,10 +47,10 @@ public class PetMessagesTest {
 
     @Test public void aRepeatedRandomDrawStillCannotRepeatThePreviousPhrase() {
         PetMessages messages = new PetMessages(bound -> 0);
-        String first = messages.working("Droy"), second = messages.working("Droy");
+        String first = messages.working("REZE"), second = messages.working("REZE");
         assertNotEquals(first, second);
-        assertEquals(first, messages.working("Droy"));
-        assertEquals("Droy正在处理。", first);
+        assertEquals(first, messages.working("REZE"));
+        assertEquals("REZE正在处理。", first);
     }
 
     @Test public void idleChatterHasIndependentVariationAndPreservesLiteralNames() {
