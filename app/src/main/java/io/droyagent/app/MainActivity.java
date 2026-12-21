@@ -148,7 +148,7 @@ public final class MainActivity extends Activity {
             welcome.setPadding(dp(24), dp(48), dp(24), dp(48));
             ImageView logo = new ImageView(this); logo.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
             welcome.addView(logo, new LinearLayout.LayoutParams(dp(80), dp(80)));
-            welcome.addView(text(NativeLocale.text("你好，我是 Droy", "Hi, I'm Droy"), 26));
+            welcome.addView(text(NativeLocale.text("你好，我是 REZE", "Hi, I'm REZE"), 26));
             welcome.addView(text(NativeLocale.text("正在准备本地运行环境，随后开始配置。", "Preparing the local runtime. Setup will begin shortly."), 16));
             setupPreparationStatus = text(NativeLocale.generatedStatus(RuntimeService.status), 14); welcome.addView(setupPreparationStatus);
             loadingOverlay.addView(welcome, new FrameLayout.LayoutParams(-1, -1));
