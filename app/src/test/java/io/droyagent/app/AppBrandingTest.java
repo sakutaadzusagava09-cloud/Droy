@@ -36,7 +36,7 @@ public class AppBrandingTest {
         assertEquals("与{name}开始对话", AppBranding.preference("brandWelcomeTemplate", " 与{name}开始对话 "));
         assertEquals("请描述你想让{name}执行的任务，或者你的对话",
             AppBranding.preference("brandComposerTemplate", "请描述你想让{name}执行的任务，或者你的对话"));
-        assertEquals("Droy", AppBranding.preference("brandSidebarLabel", "Droy"));
+        assertEquals("REZE", AppBranding.preference("brandSidebarLabel", "REZE"));
         assertFalse(AppBranding.isPreference("petId"));
         assertThrows(IllegalArgumentException.class, () -> AppBranding.preference("assistantName", "Droy"));
     }
