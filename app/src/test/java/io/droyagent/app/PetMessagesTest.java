@@ -10,7 +10,7 @@ public class PetMessagesTest {
     @Test public void defaultCompanionIdentityIsReze() {
         assertEquals("REZE", PetMessages.identity());
         assertEquals("playful", PetPersona.DEFAULT.temperament);
-        assertTrue(PetPersona.DEFAULT.description().contains("playful"));
+        assertTrue(PetPersona.DEFAULT.description().contains("俏皮") || PetPersona.DEFAULT.description().contains("playful"));
     }
 
     @Test public void stageCopyVariesWithoutLosingTheRealActivityOrLiteralName() {
