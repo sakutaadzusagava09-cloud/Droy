@@ -268,13 +268,17 @@ final class PetOverlay implements OverlayInteraction.Listener {
                 MAIN.postDelayed(this, Math.max(10000L, 60000L - Math.max(0L, quietFor)));
                 return;
             }
-            String reaction = sprite.hasState("curious") ? "curious"
-                : sprite.hasState("wave") ? "wave" : sprite.variant("idle", "idle");
-            setDocked(false);
-            sprite.showState(reaction, true, () -> {
-                if (pet != null && !holding && !dragging && bubble == null && interactionState.isEmpty())
-                    MAIN.postDelayed(dock, 1200);
-            });
+            String reaction = PetInteractionActions.longIdleState(idlePulse++, sprite::hasState);
+            if (reaction == null) reaction = sprite.variant("idle", "idle");
+            if (reaction.startsWith("enter")) {
+                playEntry(reaction);
+            } else {
+                emerge();
+                sprite.showState(reaction, true, () -> {
+                    if (pet != null && !holding && !dragging && bubble == null && interactionState.isEmpty())
+                        MAIN.postDelayed(dock, 900);
+                });
+            }
             lastPetInteractionAt = SystemClock.elapsedRealtime();
             MAIN.postDelayed(this, 180000L);
         }
