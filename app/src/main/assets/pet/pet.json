@@ -1930,6 +1930,10 @@
   "persona": {
     "temperament": "playful",
     "description": "机灵、果断、带点俏皮；亲近自然，工作时专注，不夸大进度。",
+    "descriptionLocales": {
+      "zh": "机灵、果断、带点俏皮；亲近自然，工作时专注，不夸大进度。",
+      "en": "Quick-witted, confident, a little playful and natural; focused at work, with measured humor and honest progress updates."
+    },
     "traits": {
       "terse": true,
       "tsundere": false,
