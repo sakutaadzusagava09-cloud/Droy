@@ -52,8 +52,8 @@ public final class CompanionIdentityDeviceTest {
             String token = "fictional-companion-identity-test-token";
             bridge = new ProductBridge(bridgeContext, token);
             JSONObject defaults = bridge.companionIdentity();
-            assertEquals("Droy", defaults.getString("name"));
-            assertEquals("Droy", defaults.getString("displayName"));
+            assertEquals("REZE", defaults.getString("name"));
+            assertEquals("REZE", defaults.getString("displayName"));
             assertEquals("default", defaults.getString("appearanceId"));
             for (String trait : new String[]{"机智", "机灵", "不啰嗦"})
                 assertTrue("The shipped black cat must provide its default personality", defaults.getString("personality").contains(trait));
@@ -131,8 +131,8 @@ public final class CompanionIdentityDeviceTest {
         }
     }
 
-    @Test public void launcherUsesDroyNameAndRendersTheShippedBlackCat() throws Exception {
-        assertEquals("Droy", context.getApplicationInfo().loadLabel(context.getPackageManager()).toString());
+    @Test public void launcherUsesRezeDevelopmentNameAndRendersFallbackArtwork() throws Exception {
+        assertEquals("REZE Dev", context.getApplicationInfo().loadLabel(context.getPackageManager()).toString());
         Drawable icon = context.getApplicationInfo().loadIcon(context.getPackageManager());
         assertNotNull(icon);
         Bitmap bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
