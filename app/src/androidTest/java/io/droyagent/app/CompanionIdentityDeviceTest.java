@@ -53,9 +53,9 @@ public final class CompanionIdentityDeviceTest {
             bridge = new ProductBridge(bridgeContext, token);
             JSONObject defaults = bridge.companionIdentity();
             assertEquals("REZE", defaults.getString("name"));
-            assertEquals("REZE", defaults.getString("displayName"));
+            assertEquals("REZE Dev", defaults.getString("displayName"));
             assertEquals("default", defaults.getString("appearanceId"));
-            for (String trait : new String[]{"机智", "机灵", "不啰嗦"})
+            for (String trait : new String[]{"机灵", "果断", "俏皮"})
                 assertTrue("The shipped black cat must provide its default personality", defaults.getString("personality").contains(trait));
 
             assertTrue(settings.edit().putString("petName", "墨墨").putString("assistantName", "随身助理").commit());
