@@ -1,12 +1,12 @@
 <resources>
-    <string name="pet_overlay_idle_description">Droy 宠物。单击互动，连续轻点查看状态，拖动调整位置。</string>
-    <string name="pet_overlay_working_description">Droy 宠物。单击查看当前任务操作，拖动调整位置。</string>
-    <string name="pet_overlay_question_description">Droy 宠物。单击展开或收起问题，拖动调整位置，已填回答会保留。</string>
-    <string name="pet_overlay_open_panel">查看 Droy 消息</string>
-    <string name="pet_overlay_no_work">Droy暂时没有工作</string>
-    <string name="pet_overlay_open_app">打开 Droy</string>
+    <string name="pet_overlay_idle_description">REZE 宠物。单击互动，连续轻点查看状态，拖动调整位置。</string>
+    <string name="pet_overlay_working_description">REZE 宠物。单击查看当前任务操作，拖动调整位置。</string>
+    <string name="pet_overlay_question_description">REZE 宠物。单击展开或收起问题，拖动调整位置，已填回答会保留。</string>
+    <string name="pet_overlay_open_panel">查看 REZE 消息</string>
+    <string name="pet_overlay_no_work">REZE暂时没有工作</string>
+    <string name="pet_overlay_open_app">打开 REZE</string>
     <string name="pet_overlay_open_full_task">打开完整任务</string>
-    <string name="pet_overlay_working">Droy正在处理任务</string>
+    <string name="pet_overlay_working">REZE正在处理任务</string>
     <string name="pet_overlay_pausing">正在暂停任务…</string>
     <string name="pet_overlay_paused">任务已暂停，等你继续</string>
     <string name="pet_overlay_resuming">正在继续任务…</string>
