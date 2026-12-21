@@ -25,13 +25,13 @@ internal fun NativeAppearanceSettings() {
     val preferences = remember(context) { context.getSharedPreferences("product", 0) }
     var mode by remember { mutableStateOf(preferences.getString("appearanceMode", "system") ?: "system") }
     var source by remember { mutableStateOf(preferences.getString("colorSource", "preset") ?: "preset") }
-    var palette by remember { mutableStateOf(preferences.getString("themePalette", "purple") ?: "purple") }
+    var palette by remember { mutableStateOf(preferences.getString("themePalette", "rose") ?: "rose") }
     DisposableEffect(preferences) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
             when (key) {
                 "appearanceMode" -> mode = prefs.getString(key, "system") ?: "system"
                 "colorSource" -> source = prefs.getString(key, "preset") ?: "preset"
-                "themePalette" -> palette = prefs.getString(key, "purple") ?: "purple"
+                "themePalette" -> palette = prefs.getString(key, "rose") ?: "rose"
             }
         }
         preferences.registerOnSharedPreferenceChangeListener(listener)
