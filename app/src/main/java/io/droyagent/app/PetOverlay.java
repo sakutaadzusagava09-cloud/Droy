@@ -256,18 +256,34 @@ final class PetOverlay implements OverlayInteraction.Listener {
         refreshNow();
         if (pet != null && bubble == null) { MAIN.removeCallbacks(dock); MAIN.postDelayed(dock, 1200); }
     };
+    private long lastPetInteractionAt;
+    private final Runnable longIdleReaction = new Runnable() {
+        @Override public void run() {
+            if (pet == null) return;
+            long quietFor = SystemClock.elapsedRealtime() - lastPetInteractionAt;
+            boolean available = docked && !snapshot.optBoolean("active") && !dragging && !holding
+                && !entering && !exiting && !petHidden && !bubbleHidden && bubble == null
+                && interactionState.isEmpty() && clearanceDepth == 0 && !showingConversation();
+            if (!available || quietFor < 60000L) {
+                MAIN.postDelayed(this, Math.max(10000L, 60000L - Math.max(0L, quietFor)));
+                return;
+            }
+            String reaction = sprite.hasState("curious") ? "curious"
+                : sprite.hasState("wave") ? "wave" : sprite.variant("idle", "idle");
+            setDocked(false);
+            sprite.showState(reaction, true, () -> {
+                if (pet != null && !holding && !dragging && bubble == null && interactionState.isEmpty())
+                    MAIN.postDelayed(dock, 1200);
+            });
+            lastPetInteractionAt = SystemClock.elapsedRealtime();
+            MAIN.postDelayed(this, 180000L);
+        }
+    };
     private final Runnable blink = new Runnable() {
         @Override public void run() {
             if (pet == null) return;
             if (!dragging && !holding && !entering && !exiting && !petHidden && bubble == null && interactionState.isEmpty()) {
-                if (docked && !snapshot.optBoolean("active") && ++idlePulse % 3 == 0) {
-                    // REZE's long-idle choreography is optional per sprite pack: play a curious
-                    // glance first, then a small wave on later cycles. Older packs safely fall back.
-                    String idleAction = idlePulse >= 6 && sprite.hasState("wave") ? "wave"
-                        : idlePulse >= 3 && sprite.hasState("curious") ? "curious" : sprite.variant("idle", "idle");
-                    setDocked(false); sprite.showState(idleAction, true,
-                        () -> { if (pet != null && !holding && !dragging && bubble == null) MAIN.postDelayed(dock, 1200); });
-                } else if (docked) sprite.showState(onLeft ? "peekLeft" : "peekRight", true);
+                if (docked) sprite.showState(onLeft ? "peekLeft" : "peekRight", true);
                 else sprite.showVariant(snapshot.optBoolean("active") ? "working" : "idle", snapshot.optBoolean("active") ? "working" : "idle", true);
             }
             MAIN.postDelayed(this, 11000);
@@ -448,7 +464,9 @@ final class PetOverlay implements OverlayInteraction.Listener {
             @Override public boolean onTouch(View view, android.view.MotionEvent event) {
                 switch (event.getActionMasked()) {
                     case android.view.MotionEvent.ACTION_DOWN:
-                        idlePulse = 0; // A fresh touch restarts REZE's idle choreography.
+                        idlePulse = 0;
+                        lastPetInteractionAt = SystemClock.elapsedRealtime();
+                        MAIN.removeCallbacks(longIdleReaction); MAIN.postDelayed(longIdleReaction, 60000L);
                         cancelInteraction(true);
                         if (settleTap != null) { MAIN.removeCallbacks(settleTap); settleTap = null; }
                         previewUntil = Math.max(previewUntil, SystemClock.elapsedRealtime() + ViewConfiguration.getDoubleTapTimeout() + 1000);
@@ -519,7 +537,10 @@ final class PetOverlay implements OverlayInteraction.Listener {
         pet.setOnApplyWindowInsetsListener((view, insets) -> {
             updateKeyboardInsets(insets); return insets;
         });
-        pet.requestApplyInsets(); MAIN.postDelayed(blink, 11000); applyVisibility();
+        pet.requestApplyInsets();
+        lastPetInteractionAt = SystemClock.elapsedRealtime();
+        MAIN.removeCallbacks(longIdleReaction); MAIN.postDelayed(longIdleReaction, 60000L);
+        MAIN.postDelayed(blink, 11000); applyVisibility();
     }
 
     private WindowManager.LayoutParams layout(int width, int height, String title) {
@@ -1387,7 +1408,8 @@ final class PetOverlay implements OverlayInteraction.Listener {
     private void removeWindows() {
         cancelTaps();
         cancelInteraction(false);
-        stopTransition(false); removeBubble(); cancelMovement(); MAIN.removeCallbacks(blink); MAIN.removeCallbacks(dock);
+        stopTransition(false); removeBubble(); cancelMovement(); MAIN.removeCallbacks(blink);
+        MAIN.removeCallbacks(longIdleReaction); MAIN.removeCallbacks(dock);
         holding = dragging = false;
         if (pet != null) { OverlayInteraction.unregisterWindow(petWindowId);
             // A registered ViewRoot is present even before the first attach traversal,
