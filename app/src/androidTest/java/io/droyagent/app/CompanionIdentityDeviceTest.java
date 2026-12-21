@@ -154,7 +154,7 @@ public final class CompanionIdentityDeviceTest {
             try (FileOutputStream stream = new FileOutputStream(output)) {
                 assertTrue("Could not save the actual launcher drawable", bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream));
             }
-            android.util.Log.i("DroyCompanionTest", "Launcher icon evidence: " + output.getAbsolutePath());
+            android.util.Log.i("REZECompanionTest", "Launcher icon evidence: " + output.getAbsolutePath());
         } finally { bitmap.recycle(); }
     }
 
